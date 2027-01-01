@@ -69,7 +69,7 @@ export function GamingHistoryView() {
   }, [tab, q, pf, genre, sort, list, recent]);
   const state = {
     loading: 'Steam 조회 중…',
-    synced: 'Steam 동기화 완료',
+    synced: 'Steam 기록 동기화 완료',
     failed: '연결 실패 · 저장된 기록',
     private: '비공개 프로필',
   }[status];
@@ -132,7 +132,7 @@ export function GamingHistoryView() {
       ) : (
         <>
           {tab === 0 ? (
-            <p>최근 2주 플레이 시간순 · Steam 공개 활동에 포함된 게임만 표시합니다.</p>
+            <p>최근 2주 플레이 시간순 · Steam 공개 기록을 약 30분마다 확인합니다.</p>
           ) : (
             <div className="filters" onChange={() => L(8)}>
               <input

@@ -1,11 +1,13 @@
-import { getSteam } from '../lib/steam.js';
+import { getSteam, getSnapshot } from '../lib/steam.js';
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).end();
   try {
-    const data = await getSteam();
+    const data = await (process.env.STEAM_SOURCE === 'direct'
+      ? getSteam()
+      : getSnapshot());
     res.setHeader(
       'Cache-Control',
-      'public, max-age=0, s-maxage=600, stale-while-revalidate=60',
+      'public, max-age=0, s-maxage=180, stale-while-revalidate=60',
     );
     return res.status(200).json(data);
   } catch (error) {

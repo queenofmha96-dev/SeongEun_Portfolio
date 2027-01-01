@@ -51,7 +51,7 @@ export function useSteam() {
       if (!valid(snapshot)) throw Error();
       if (active.current !== task) return;
       set(snapshot);
-      change(Date.now() - Date.parse(snapshot.updatedAt) > 20 * 60 * 1000 ? 'failed' : 'synced');
+      change(Date.now() - Date.parse(snapshot.updatedAt) > 90 * 60 * 1000 ? 'failed' : 'synced');
       try {
         localStorage.setItem(key, JSON.stringify(snapshot));
       } catch {}

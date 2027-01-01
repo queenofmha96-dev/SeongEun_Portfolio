@@ -37,12 +37,19 @@ test('sort by fortnight, keep >4, deduplicate, handle missing and grouped number
 });
 test('empty, private, malformed and login responses', () => {
   assert.deepEqual(parseSteam(xml()), []);
-  assert.throws(() => parseSteam('<privacyState>private</privacyState>'), /private/);
+  assert.throws(
+    () => parseSteam('<privacyState>private</privacyState>'),
+    /private/,
+  );
   assert.throws(() => parseSteam('<html>login</html>'));
   assert.throws(() => parseSteam(xml('<mostPlayedGame></mostPlayedGame>')));
 });
 test('owned hours require complete response. No credential in output', async (t) => {
   const previous = process.env.STEAM_WEB_API_KEY;
+  process.env.STEAM_SOURCE = 'direct';
+  t.after(() => {
+    delete process.env.STEAM_SOURCE;
+  });
   t.after(() => {
     if (previous === undefined) delete process.env.STEAM_WEB_API_KEY;
     else process.env.STEAM_WEB_API_KEY = previous;
@@ -52,7 +59,9 @@ test('owned hours require complete response. No credential in output', async (t)
   t.mock.method(globalThis, 'fetch', async (url) =>
     url.includes('steamcommunity')
       ? new Response(xml(game(1, 0, 3)))
-      : Response.json({ response: { game_count: count, games: [{ playtime_forever: 90 }] } }),
+      : Response.json({
+          response: { game_count: count, games: [{ playtime_forever: 90 }] },
+        }),
   );
   const res = {
     setHeader() {},
@@ -70,4 +79,32 @@ test('owned hours require complete response. No credential in output', async (t)
   const data = await query();
   assert.equal(data.libraryHours, 1.5);
   assert.ok(!JSON.stringify(data).includes('test-secret'));
+});
+
+test('production uses scheduled data and respects privacy', async (t) => {
+  let hidden = false;
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    assert.ok(url.includes('steam-feed/steam.json'));
+    return Response.json(
+      hidden
+        ? { private: true }
+        : { updatedAt: '2027-01-01T17:05:28.000Z', games: [] },
+    );
+  });
+  const res = {
+    setHeader() {},
+    status(s) {
+      this.code = s;
+      return this;
+    },
+    json(data) {
+      return data;
+    },
+  };
+  const query = () => handler({ method: 'GET' }, res);
+  assert.equal((await query()).updatedAt, '2027-01-01T17:05:28.000Z');
+  assert.equal(res.code, 200);
+  hidden = true;
+  assert.equal((await query()).error, 'private');
+  assert.equal(res.code, 403);
 });
