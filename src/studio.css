@@ -76,8 +76,6 @@ button:disabled {
 .filters,
 .contact,
 .filmbar,
-.sample,
-.listen,
 .feature strong {
   display: flex;
   align-items: center;
@@ -115,8 +113,7 @@ button:disabled {
 .popover a {
   line-height: 44px;
 }
-.icon,
-.listen {
+.icon {
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
@@ -248,36 +245,6 @@ input[type='range'] {
 .filters > * {
   background: #0c121edb;
   border: 1px solid #334159;
-}
-.sample {
-  position: absolute;
-  right: 0;
-  bottom: 12%;
-  gap: 15px;
-  padding: 15px 20px;
-  background: #07101ed9;
-  backdrop-filter: blur(16px);
-  border: 1px solid #a3f6ff38;
-  border-radius: 14px;
-}
-.sample > div {
-  width: clamp(180px, 18vw, 300px);
-}
-.sample span {
-  display: block;
-  font-size: 13px;
-  color: #d7e5ef;
-  font-weight: 600;
-}
-.sample svg:not(.lucide) {
-  height: 34px;
-  width: 100%;
-  margin-top: 4px;
-}
-.listen {
-  border: 1px solid #64ddeb88;
-  color: var(--ice);
-  border-radius: 50%;
 }
 .blockarea {
   margin: 80px 0;
@@ -598,12 +565,6 @@ input[type='range'] {
   .intro h1 {
     font-size: 60px;
   }
-  .sample {
-    bottom: 9%;
-  }
-  .sample > div {
-    width: 150px;
-  }
 }
 @media (max-width: 760px) {
   .bar {
@@ -642,18 +603,6 @@ input[type='range'] {
   }
   .intro .pitch {
     font-size: clamp(14px, 3.8vw, 17px);
-  }
-  .sample {
-    position: static;
-    width: 100%;
-    margin: 42px 0 0;
-    padding: 12px 16px;
-  }
-  .sample > div {
-    flex: 1;
-  }
-  .sample svg:not(.lucide) {
-    height: 27px;
   }
   .actions {
     gap: 9px;
@@ -757,12 +706,6 @@ input[type='range'] {
 }
 #director-stats a[href^='mailto'] {
   min-width: 0;
-}
-@media (min-width: 761px) and (max-width: 880px) {
-  .sample {
-    bottom: 5%;
-    padding: 10px 14px;
-  }
 }
 @media (max-width: 450px) {
   .rows article img {

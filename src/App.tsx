@@ -1,5 +1,5 @@
-import { lazy, Suspense, useState, useEffect, useRef, type ReactNode } from 'react';
-import { ArrowUpRight, Play, Pause, Printer, ArrowUp } from 'lucide-react';
+import { lazy, Suspense, useState, useEffect, type ReactNode } from 'react';
+import { ArrowUpRight, Play, Printer, ArrowUp } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { ProjectsView } from './components/ProjectsView';
 import { VideoPlayerModal } from './components/VideoPlayerModal';
@@ -9,7 +9,6 @@ import {
   INITIAL_SFX_PRESETS,
 } from './data/portfolioData';
 import { soundEngine } from './utils/soundEngine';
-import peaks from './data/clearPeaks.json';
 import './studio.css';
 const Gear = lazy(() => import('./components/GearPortfolio'));
 const Omg = lazy(() => import('./components/OmgPortfolio').then((m) => ({ default: m.OmgPortfolio })));
@@ -41,58 +40,6 @@ function Block({
       </div>
       <Suspense fallback={<p role="status">불러오는 중…</p>}>{children}</Suspense>
     </section>
-  );
-}
-function Sample() {
-  const audio = useRef<HTMLAudioElement>(null);
-  const [playing, set] = useState(false),
-    [position, seek] = useState(0),
-    [failed, error] = useState(false);
-  return (
-    <div className="sample">
-      <audio
-        ref={audio}
-        preload="none"
-        src="/omg/omg_clearsound_trim.mp4"
-        onPlay={() => {
-          window.dispatchEvent(new Event('stop-mixer'));
-          set(true);
-          soundEngine.videoOpen = true;
-        }}
-        onPause={() => {
-          set(false);
-          soundEngine.videoOpen = false;
-        }}
-        onTimeUpdate={(e) => seek(e.currentTarget.currentTime / e.currentTarget.duration || 0)}
-      />
-      <button
-        className="listen"
-        aria-label={playing ? '샘플 일시정지' : 'OMG 클리어 사운드 듣기'}
-        onClick={() => {
-          const a = audio.current!;
-          if (a.paused) a.play().catch(() => error(true));
-          else a.pause();
-        }}
-      >
-        {playing ? <Pause size={17} /> : <Play size={17} fill="currentColor" />}
-      </button>
-      <div>
-        <span>{failed ? '재생할 수 없습니다' : 'OMG　/　클리어 사운드'}</span>
-        <svg aria-hidden="true" viewBox="0 0 496 72" preserveAspectRatio="none">
-          {peaks.map((v, i) => {
-            const h = Math.max(1, 34 * Math.sqrt(v / 435));
-            return (
-              <path
-                key={i}
-                d={'M' + (i * 4 + 1) + ' ' + (36 - h) + 'v' + 2 * h}
-                strokeWidth="2.3"
-                stroke={i / 124 < position ? 'white' : '#46dcec'}
-              />
-            );
-          })}
-        </svg>
-      </div>
-    </div>
   );
 }
 function Extra({ label, children }: { label: string; children: ReactNode }) {
@@ -224,7 +171,6 @@ export default function App() {
                 </button>
               </div>
             </div>
-            <Sample />
           </div>
         </div>
         <div className="wrap">
