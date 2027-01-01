@@ -137,6 +137,7 @@ export default function App() {
           '#project-experience',
           '#director-stats',
           '#development',
+          '#gear-survivor',
           '#showcase-reel',
           '#gaming-history',
           '#cover-letter',
@@ -144,6 +145,13 @@ export default function App() {
       )
         return;
       const jump = () => {
+        // Sections above the library expand as their lazy modules mount.
+        if (
+          ['#gaming-history', '#cover-letter', '#contact'].includes(hash) &&
+          (!document.getElementById('project-experience') ||
+            !document.querySelector('#gaming-history .platforms'))
+        )
+          return false;
         const el = document.getElementById(hash.slice(1));
         if (el) el.scrollIntoView({ behavior: 'instant' });
         return !!el;
