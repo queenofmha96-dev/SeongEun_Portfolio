@@ -1,5 +1,14 @@
 import { useState, useMemo } from 'react';
-import { RefreshCw, ArrowUpRight } from 'lucide-react';
+import {
+  RefreshCw,
+  ArrowUpRight,
+  LayoutGrid,
+  Monitor,
+  Gamepad2,
+  Smartphone,
+  Joystick,
+  Computer,
+} from 'lucide-react';
 import { PLAYED_GAMES_LIST, type PlayedGameItem } from '../data/playedGamesData';
 import { useSteam, type Recent } from './useSteam';
 const platform = {
@@ -7,13 +16,9 @@ const platform = {
   ps5: 'PlayStation',
   switch: 'Switch',
   mobile: '모바일',
-  other: '기타 PC',
+  other: 'PC · 비 Steam',
 };
-const plans = [
-  ['실버 팰리스', '도시의 실내외를 이동할 때 공간감이 어떻게 바뀔까?'],
-  ['아주르 프로밀리아', '생물의 울음소리와 자연환경 소리는 어떻게 구분될까?'],
-  ['무한대', '이동 중 도시 소음과 전투 신호의 우선순위는 어떻게 바뀔까?'],
-];
+const plans = [['무한대', '이동 중 도시 소음과 전투 신호의 우선순위는 어떻게 바뀔까?']];
 const names: Record<string, string> = {
   '4162040': '젠레스 존 제로',
   '2073620': '아레나 브레이크아웃 인피니트',
@@ -39,17 +44,29 @@ function merge(recent: Recent[]) {
   return [...map.values()];
 }
 const empty: Recent[] = [];
-const tabs = ['최근 Steam', '전체 기록', '사운드 노트', '플레이 예정'];
+const platforms = [
+  ['', '전체 기록', LayoutGrid],
+  ['steam', 'Steam', Monitor],
+  ['other', 'PC · 비 Steam', Computer],
+  ['ps5', 'PlayStation', Gamepad2],
+  ['switch', 'Switch', Joystick],
+  ['mobile', '모바일', Smartphone],
+] as const;
+const extras = [
+  [0, '최근 Steam'],
+  [2, '사운드 노트'],
+  [3, '플레이 예정'],
+] as const;
 const fmt = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 });
 export function GamingHistoryView() {
   const { data, status, refresh } = useSteam();
   const recent = status === 'private' ? empty : data.games;
   const list = useMemo(() => merge(recent), [recent]);
-  const [tab, T] = useState(0),
+  const [tab, T] = useState(1),
     [q, Q] = useState(''),
     [pf, P] = useState(''),
     [genre, G] = useState(''),
-    [limit, L] = useState(8),
+    [limit, L] = useState(9),
     [sort, S] = useState('default');
   const collection = useMemo(() => {
     if (tab === 0)
@@ -75,62 +92,95 @@ export function GamingHistoryView() {
   }[status];
   return (
     <div className="library">
-      {status !== 'private' && data.libraryHours != null && (
-        <div className="steam-total">
-          <span>Steam 전체 누적 플레이 시간</span>
-          <strong>
-            {fmt.format(data.libraryHours)}
-            <small> 시간</small>
-          </strong>
-          <p>Steam에서 확인한 보유 게임의 누적 시간 합계 · 무료 플레이 게임 포함</p>
-        </div>
-      )}
-      <div className="sync">
-        <div role="status">
-          <strong data-state={status}>{state}</strong>
-          {status !== 'private' && (
-            <small>
-              마지막 확인　
-              {new Date(data.updatedAt).toLocaleString('ko-KR', {
-                dateStyle: 'medium',
-                timeStyle: 'short',
-              })}
-            </small>
-          )}
-        </div>
-        <a
-          href="https://steamcommunity.com/profiles/76561198177113007/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Steam 프로필 ↗
-        </a>
-        <button
-          className="icon"
-          aria-label="Steam 새로고침"
-          disabled={status === 'loading'}
-          onClick={refresh}
-        >
-          <RefreshCw size={17} />
-        </button>
-      </div>
-      <div className="choices">
-        {tabs.map((s, i) => (
+      <div className="platforms" role="group" aria-label="플랫폼별 플레이 기록">
+        {platforms.map(([id, label, Icon]) => (
           <button
-            key={s}
-            aria-pressed={i === tab}
+            key={id}
+            aria-pressed={tab === 1 && pf === id}
             onClick={() => {
-              T(i);
+              T(1);
+              P(id);
               Q('');
-              P('');
               G('');
+              L(9);
               S('default');
-              L(8);
             }}
           >
-            {s} {i === 1 ? list.length : ''}
+            <Icon size={20} />
+            <span>{label}</span>
+            <strong>
+              {id ? list.filter((g) => (g.platform || 'steam') === id).length : list.length}
+              <small>개</small>
+            </strong>
           </button>
         ))}
+      </div>
+      <div className="steam-summary">
+        {status !== 'private' && data.libraryHours != null && (
+          <div className="steam-total">
+            <span>Steam 전체 누적 플레이 시간</span>
+            <strong>
+              {fmt.format(data.libraryHours)}
+              <small> 시간</small>
+            </strong>
+            <p>무료 플레이 게임 포함</p>
+          </div>
+        )}
+        <div className="sync">
+          <div role="status">
+            <strong data-state={status}>{state}</strong>
+            {status !== 'private' && (
+              <small>
+                최근 활동 확인　
+                {new Date(data.updatedAt).toLocaleString('ko-KR', {
+                  dateStyle: 'medium',
+                  timeStyle: 'short',
+                })}
+              </small>
+            )}
+          </div>
+          <a
+            href="https://steamcommunity.com/profiles/76561198177113007/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Steam 프로필 ↗
+          </a>
+          <button
+            className="icon"
+            aria-label="Steam 새로고침"
+            disabled={status === 'loading'}
+            onClick={refresh}
+          >
+            <RefreshCw size={17} />
+          </button>
+        </div>
+      </div>
+      <div className="game-nav">
+        <h3 aria-live="polite">
+          {tab === 1
+            ? platforms.find(([id]) => id === pf)?.[1] || '전체 기록'
+            : extras.find(([id]) => id === tab)?.[1]}{' '}
+          <span>{tab === 3 ? plans.length : collection.length}개</span>
+        </h3>
+        <div className="choices">
+          {extras.map(([id, title]) => (
+            <button
+              key={id}
+              aria-pressed={tab === id}
+              onClick={() => {
+                T(tab === id ? 1 : id);
+                Q('');
+                P('');
+                G('');
+                L(9);
+                S('default');
+              }}
+            >
+              {title}
+            </button>
+          ))}
+        </div>
       </div>
       {tab === 3 ? (
         <div className="rows">
@@ -147,25 +197,18 @@ export function GamingHistoryView() {
           {tab === 0 ? (
             <p>최근 2주 플레이 시간순 · Steam 공개 기록을 약 30분마다 확인합니다.</p>
           ) : (
-            <div className="filters" onChange={() => L(8)}>
+            <div className="filters" onChange={() => L(9)}>
               <input
                 type="search"
                 placeholder="게임 이름 또는 사운드 검색…"
                 aria-label="게임 검색"
                 value={q}
                 onChange={(e) => {
-                  L(8);
+                  L(9);
                   Q(e.target.value);
                 }}
               />
-              <select aria-label="플랫폼" value={pf} onChange={(e) => P(e.target.value)}>
-                <option value="">모든 플랫폼</option>
-                {Object.entries(platform).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
-                ))}
-              </select>
+
               <select aria-label="장르" value={genre} onChange={(e) => G(e.target.value)}>
                 <option value="">모든 장르</option>
                 {[...new Set(list.map((g) => g.genre))].sort().map((v) => (
@@ -224,9 +267,7 @@ export function GamingHistoryView() {
                     <p>{g.audioFocus}</p>
                   ) : (
                     <div className="playtime">
-                      {tab === 0 && r?.hours2wk != null && (
-                        <b>최근 2주 {fmt.format(r.hours2wk)}시간　</b>
-                      )}
+                      {tab === 0 && r?.hours2wk != null && <b>최근 2주 {fmt.format(r.hours2wk)}시간　</b>}
                       {g.hoursPlayed != null
                         ? '누적 ' + fmt.format(g.hoursPlayed) + '시간'
                         : '플레이 기록'}

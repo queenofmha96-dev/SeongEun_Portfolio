@@ -257,7 +257,7 @@ export default function App() {
           <Block id="director-stats" num="03" title="프로필과 경력">
             <Profile profile={profile} />
           </Block>
-          <Block id="gaming-history" num="04" title="게임 경험과 사운드 노트">
+          <Block id="gaming-history" num="04" title="게임 플레이 기록">
             <Games />
           </Block>
           <Block id="cover-letter" num="05" title="자기소개">

@@ -5,7 +5,7 @@ const links = [
   ['showcase-reel', '작업물'],
   ['development', '개발 프로젝트'],
   ['director-stats', '프로필'],
-  ['gaming-history', '게임 경험'],
+  ['gaming-history', '게임 기록'],
   ['cover-letter', '자기소개'],
 ];
 export function Navbar() {
