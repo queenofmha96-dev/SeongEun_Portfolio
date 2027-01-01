@@ -11,6 +11,7 @@ import {
 import { soundEngine } from './utils/soundEngine';
 import peaks from './data/clearPeaks.json';
 import './studio.css';
+const Gear = lazy(() => import('./components/GearPortfolio'));
 const Omg = lazy(() => import('./components/OmgPortfolio').then((m) => ({ default: m.OmgPortfolio })));
 const Profile = lazy(() => import('./components/ProfileView').then((m) => ({ default: m.ProfileView })));
 const Games = lazy(() =>
@@ -105,6 +106,7 @@ function Extra({ label, children }: { label: string; children: ReactNode }) {
 }
 export default function App() {
   const [hash, set] = useState(location.hash);
+  const gear = hash === '#/projects/gear-survivor';
   const omg = hash === '#/projects/omg';
   const selected = projects.find((p) => hash === '#/work/' + p.id);
   useEffect(() => {
@@ -114,22 +116,26 @@ export default function App() {
   }, []);
   useEffect(() => {
     document.title =
-      (omg ? 'OMG · 게임 사운드 구현' : selected?.subtitle || '게임 사운드 디자이너') + ' | 양성은';
+      (gear
+        ? '기어 서바이벌 · 2인 게임 개발'
+        : omg
+          ? 'OMG · 게임 사운드 구현'
+          : selected?.subtitle || '게임 사운드 디자이너') + ' | 양성은';
     const meta = document.querySelector('meta[name=description]');
     if (meta)
       meta.setAttribute(
         'content',
         selected?.description ||
-          (omg
-            ? profile.experience.find((item) => item.portfolioHref === '#/projects/omg')!.description
+          (omg || gear
+            ? profile.experience.find((item) => item.portfolioHref === hash)!.description
             : profile.tagline),
       );
-    if (omg || selected) {
+    if (omg || gear || selected) {
       window.dispatchEvent(new Event('stop-mixer'));
       document.querySelectorAll('audio,video').forEach((a) => (a as HTMLMediaElement).pause());
       soundEngine.videoOpen = !!selected;
     } else soundEngine.videoOpen = false;
-    if (hash && !omg && !selected && !history.state?.work) {
+    if (hash && !omg && !gear && !selected && !history.state?.work) {
       if (
         ![
           '#home',
@@ -164,7 +170,7 @@ export default function App() {
         return () => observer.disconnect();
       }
     }
-  }, [hash, selected, omg]);
+  }, [hash, selected, omg, gear]);
   function play(p: (typeof projects)[number]) {
     history.pushState({ work: true }, '', '#/work/' + p.id);
     set(location.hash);
@@ -176,6 +182,12 @@ export default function App() {
       set('');
     }
   }
+  if (gear)
+    return (
+      <Suspense fallback="기어 서바이벌…">
+        <Gear />
+      </Suspense>
+    );
   if (omg)
     return (
       <Suspense fallback="OMG…">
@@ -242,21 +254,28 @@ export default function App() {
                 alt="OMG 게임에서 중력총으로 중력장을 생성한 장면"
               />
             </a>
-            <article className="gear-project" id="gear-survivor">
+            <a className="feature gear-project" id="gear-survivor" href="#/projects/gear-survivor">
               <div>
-                <small>개발 진행 중　/　2인 팀</small>
+                <small>2인 개발 주도　/　Unity · AI 활용</small>
                 <h3>
                   기어 서바이벌 <span>Gear Survivor</span>
                 </h3>
-              </div>
-              <div>
-                <strong>2인 팀 개발 주도</strong>
                 <p>
-                  게임 개발을 주도하고 있습니다. 직접 만든 게임의 플레이 장면을 활용해 사운드 디자인
-                  작업을 포트폴리오에 담을 예정입니다.
+                  가방에 어떤 무기를 남길지 고민하며 미궁을 돌파하는 액션 게임입니다. AI 코딩 도구 Codex를
+                  활용해 무기 합성, 층별 보상과 전투 효과를 구현하고 다듬고 있습니다.
                 </p>
+                <strong>
+                  게임 화면과 개발 과정 보기 <ArrowUpRight size={18} />
+                </strong>
               </div>
-            </article>
+              <img
+                loading="lazy"
+                width="1600"
+                height="900"
+                src="/gear/boss.webp"
+                alt="기어 서바이벌 마공학 미궁의 보스 등장 장면"
+              />
+            </a>
             <Extra label="SFX Lab · 효과음 직접 조절하기">
               <Lab presets={INITIAL_SFX_PRESETS} />
               <Mixer />
