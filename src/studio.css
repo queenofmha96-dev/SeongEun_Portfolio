@@ -1001,3 +1001,46 @@ input[type='range'] {
     margin-top: 12px;
   }
 }
+.library .rows article img:is(.game-cover, .planned-cover) {
+  display: block;
+  float: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.9;
+  object-fit: cover;
+  margin: 0 0 16px;
+  background: linear-gradient(145deg, #152538, #0c111e);
+  border-radius: 12px;
+  border: 1px solid #283548;
+}
+.library .rows article img[hidden] {
+  display: none;
+}
+.library .rows article img.game-cover[data-fit='portrait'] {
+  object-fit: contain;
+  padding: 10px;
+}
+@media (max-width: 760px) {
+  .library .rows article img.game-cover {
+    width: 34%;
+    float: left;
+    aspect-ratio: 1.38;
+    margin: 0 14px 6px 0;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .library .rows article img.game-cover[data-fit='portrait'] {
+    padding: 2px;
+  }
+  .library .rows h3 {
+    font-size: 17px;
+    margin: 6px 0;
+  }
+  .library .rows article small {
+    font-size: 12px;
+  }
+  .library .rows article p {
+    clear: both;
+    padding-top: 6px;
+  }
+}

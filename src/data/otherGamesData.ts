@@ -58,7 +58,7 @@ export const OTHER_GAMES_LIST: PlayedGameItem[] = [
     genre: "쿼터뷰 핵앤슬래시 MMORPG",
     audioFocus: "대규모 레이드 카단·발탄 보스전의 웅장한 심포니 오케스트레이션과 카운터 어택 성공 시 강렬한 쾌감을 선사하는 브레이크 핑 사운드",
     tag: "RAID SYMPHONY & COUNTER SFX",
-    headerImg: "https://image.onstove.com/720x0/lostark/common/lostark_og_image.jpg",
+    headerImg: "https://cdn-lostark.game.onstove.com/uploadfiles/banner/2026/2c953e3869e84726ad30bee707ab91d5.jpg",
     steamUrl: "https://lostark.game.onstove.com/",
     platform: "other"
   },
@@ -192,7 +192,7 @@ export const OTHER_GAMES_LIST: PlayedGameItem[] = [
     genre: "레트로 2D 액션 플랫포머",
     audioFocus: "코인 획득, 슈퍼버섯 변신, 깃발 터치 등 비디오 게임 역사상 가장 완벽한 피드백을 구축한 8비트 사각파·삼각파 칩튠의 정수",
     tag: "8-BIT CHIPTUNE & COIN SOUND SIGNATURE",
-    headerImg: "https://upload.wikimedia.org/wikipedia/en/0/03/Super_Mario_Bros._box.png",
+    headerImg: "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Super%20Mario%20Bros.%20(World).png",
     steamUrl: "https://www.nintendo.co.kr/",
     platform: "other"
   },
@@ -204,7 +204,7 @@ export const OTHER_GAMES_LIST: PlayedGameItem[] = [
     genre: "2D 액션 플랫포머",
     audioFocus: "무를 땅에서 뽑아 던지는 독창적인 플럭(Pluck) 효과음과 캐릭터별 점프 체공 물리 사운드",
     tag: "RETRO PLUCK FOLEY & CHARACTER DYNAMICS",
-    headerImg: "https://upload.wikimedia.org/wikipedia/en/7/78/Super_Mario_Bros._2_box_art.png",
+    headerImg: "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Super%20Mario%20Bros.%202%20(USA).png",
     steamUrl: "https://www.nintendo.co.kr/",
     platform: "other"
   },
@@ -216,7 +216,7 @@ export const OTHER_GAMES_LIST: PlayedGameItem[] = [
     genre: "2D 액션 플랫포머 걸작",
     audioFocus: "꼬리 마리오 나뭇잎 활공 퍼덕임 음향과 쿠파 군단 비행선 엔진 진동의 리드미컬한 브라스 타악기 시퀀싱",
     tag: "LEAF FLAP FOLEY & AIRSHIP BRASS PERCUSSION",
-    headerImg: "https://upload.wikimedia.org/wikipedia/en/a/a5/Super_Mario_Bros._3_coverart.png",
+    headerImg: "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Super%20Mario%20Bros.%203%20(USA).png",
     steamUrl: "https://www.nintendo.co.kr/",
     platform: "other"
   },
@@ -312,7 +312,7 @@ export const OTHER_GAMES_LIST: PlayedGameItem[] = [
     genre: "몬스터 수집 턴제 RPG",
     audioFocus: "시간과 공간의 신화 전설의 포켓몬 디아루가·펄기아의 웅장한 신스 울음소리와 난천(신디아) 피아노 배틀 테마",
     tag: "LEGENDARY ROAR & CYNTHIA PIANO THEME",
-    headerImg: "https://upload.wikimedia.org/wikipedia/en/2/2e/PokemonDiamondPearlBoxArt.jpg",
+    headerImg: "https://www.pokemon.co.jp/img/game/dp/pho_main.jpg",
     steamUrl: "https://pokemonkorea.co.kr/",
     platform: "other"
   },
@@ -324,7 +324,7 @@ export const OTHER_GAMES_LIST: PlayedGameItem[] = [
     genre: "GBA 몬스터 RPG 명작",
     audioFocus: "호연 지방 특유의 풍성한 GBA 브라스 관악기 팡파르와 레쿠쟈 천공의 분노 사운드트랙 연출",
     tag: "HOENN BRASS FANFARE & RAYQUAZA ROAR",
-    headerImg: "https://upload.wikimedia.org/wikipedia/en/f/f7/PokemonEmeraldBox.jpg",
+    headerImg: "https://www.pokemon.co.jp/img/game/emerald/pho_main.jpg",
     steamUrl: "https://pokemonkorea.co.kr/",
     platform: "other"
   },
@@ -336,7 +336,7 @@ export const OTHER_GAMES_LIST: PlayedGameItem[] = [
     genre: "로그라이크 던전 RPG",
     audioFocus: "감동적인 이별 테마 곡의 서정적인 플루트 선율과 턴제 이동 시 리드미컬한 던전 타일 풋스텝 및 스킬 피드백",
     tag: "EMOTIONAL FLUTE THEME & TURN FOOTSTEPS",
-    headerImg: "https://upload.wikimedia.org/wikipedia/en/d/d3/Pok%C3%A9mon_Mystery_Dungeon_Blue_and_Red_Rescue_Team_cover_arts.jpg",
+    headerImg: "https://www.pokemon.co.jp/img/game/dungeon/pho_main.jpg",
     steamUrl: "https://pokemonkorea.co.kr/",
     platform: "other"
   },
@@ -348,7 +348,7 @@ export const OTHER_GAMES_LIST: PlayedGameItem[] = [
     genre: "헌팅 액션 RPG",
     audioFocus: "차지액스 초고출력 속성해방베기의 육중한 기계 전개음과 고어 마가라 광룡화 바이러스 발동 시의 심연 포효 사운드",
     tag: "CHARGE BLADE EXPULSION & FRENZY ROAR",
-    headerImg: "https://upload.wikimedia.org/wikipedia/en/3/39/Monster-Hunter_4Boxart.png",
+    headerImg: "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_3DS/master/Named_Boxarts/Monster%20Hunter%204G%20(Korea).png",
     steamUrl: "https://www.capcom.co.jp/monsterhunter/",
     platform: "other"
   },
@@ -360,7 +360,7 @@ export const OTHER_GAMES_LIST: PlayedGameItem[] = [
     genre: "헌팅 액션",
     audioFocus: "PSP 아날로그 시절 티가렉스 전진 포효의 충격파 이명음과 포케 마을 BGM의 포근한 어쿠스틱 기타 선율",
     tag: "TIGREX SHOCKWAVE & POKKE VILLAGE GUITAR",
-    headerImg: "https://upload.wikimedia.org/wikipedia/en/7/79/Monster_Hunter_Freedom_2_Coverart.png",
+    headerImg: "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation_Portable/master/Named_Boxarts/Monster%20Hunter%20Freedom%20(USA).png",
     steamUrl: "https://www.capcom.co.jp/monsterhunter/",
     platform: "other"
   },
@@ -480,7 +480,7 @@ export const OTHER_GAMES_LIST: PlayedGameItem[] = [
     genre: "대한민국 대표 온라인 FPS",
     audioFocus: "제3보급창고 B사이트 폭탄 설치음과 해체 카운트다운 사운드, TRG-21 저격총 격발음의 묵직한 고음역 반동 잔향",
     tag: "BOMB DEFUSE BEEPS & TRG-21 SNIPER SHOT",
-    headerImg: "https://sa.nexon.com/images/common/og_image.jpg",
+    headerImg: "https://www.nexongames.co.kr/img/sub/sudden_01.jpg",
     steamUrl: "https://sa.nexon.com/",
     platform: "other"
   },
@@ -492,7 +492,7 @@ export const OTHER_GAMES_LIST: PlayedGameItem[] = [
     genre: "글로벌 밀리터리 택티컬 FPS",
     audioFocus: "고스트 매치에서 투명 적의 가쁜 숨소리와 발소리로 위치를 추적하는 극강의 긴장감 사운드 믹싱",
     tag: "GHOST BREATHING AUDITORY CUES & FAST PACED FPS",
-    headerImg: "https://upload.wikimedia.org/wikipedia/en/b/bd/CrossFire_%28video_game%29_logo.png",
+    headerImg: "https://www.smilegate.com/assets/img/game/crossfire/gallery/img01@2x.jpg",
     steamUrl: "https://crossfire.z8games.com/",
     platform: "other"
   },

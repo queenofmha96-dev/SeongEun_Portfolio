@@ -16,7 +16,7 @@ const platform = {
   ps5: 'PlayStation',
   switch: 'Switch',
   mobile: '모바일',
-  other: 'PC · 비 Steam',
+  other: 'PC · 기타',
 };
 const plans = [['무한대', '이동 중 도시 소음과 전투 신호의 우선순위는 어떻게 바뀔까?']];
 const names: Record<string, string> = {
@@ -35,6 +35,10 @@ function merge(recent: Recent[]) {
       name: names[g.appId] || g.name,
       nameEn: g.name,
       genre: 'PC 게임',
+      headerImg:
+        g.appId === '4162040'
+          ? 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4162040/860a6637064d53914ceb2f5c5907b0ce0214627c/capsule_616x353_alt_assets_5.jpg?t=1797493626'
+          : undefined,
       tag: 'Steam',
       audioFocus: '',
       steamUrl: 'https://store.steampowered.com/app/' + g.appId,
@@ -47,7 +51,7 @@ const empty: Recent[] = [];
 const platforms = [
   ['', '전체 기록', LayoutGrid],
   ['steam', 'Steam', Monitor],
-  ['other', 'PC · 비 Steam', Computer],
+  ['other', 'PC · 기타', Computer],
   ['ps5', 'PlayStation', Gamepad2],
   ['switch', 'Switch', Joystick],
   ['mobile', '모바일', Smartphone],
@@ -186,6 +190,16 @@ export function GamingHistoryView() {
         <div className="rows">
           {plans.map(([name, note]) => (
             <article key={name}>
+              <a href="https://www.anantagame.com/fab/kr/" target="_blank" rel="noreferrer">
+                <img
+                  className="planned-cover"
+                  loading="lazy"
+                  src="https://www.anantagame.com/images/20260826/1787735779998_8b00b80580.jpg"
+                  alt="무한대 공식 사이트"
+                  width="480"
+                  height="270"
+                />
+              </a>
               <small>플레이 예정 · 관찰할 질문</small>
               <h3>{name}</h3>
               <p>{note}</p>
@@ -241,18 +255,35 @@ export function GamingHistoryView() {
                 <article key={(g.platform || 'steam') + g.appId}>
                   {image && (
                     <img
-                      width="90"
-                      height="54"
+                      className="game-cover"
+                      width="320"
+                      height="180"
                       alt=""
                       loading="lazy"
                       src={image}
+                      decoding="async"
+                      onLoad={(e) => {
+                        const img = e.currentTarget;
+                        img.dataset.fit =
+                          img.naturalWidth / img.naturalHeight < 1.32 ? 'portrait' : 'wide';
+                      }}
                       onError={(e) => {
-                        e.currentTarget.hidden = true;
+                        const img = e.currentTarget;
+                        if (/^\d+$/.test(g.appId) && !img.dataset.retried) {
+                          img.dataset.retried = '1';
+                          img.src =
+                            'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/' +
+                            g.appId +
+                            '/capsule_231x87.jpg';
+                          return;
+                        }
+                        img.hidden = true;
                       }}
                     />
                   )}
                   <small>
-                    {platform[g.platform || 'steam']}　/　{g.genre}
+                    {g.appId.startsWith('pc-') ? 'PC · 비 Steam' : platform[g.platform || 'steam']}　/　
+                    {g.genre}
                   </small>
                   <h3>
                     {g.steamUrl ? (

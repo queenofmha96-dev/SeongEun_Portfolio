@@ -17,16 +17,16 @@ export interface PlayedGameItem {
 }
 
 export const PLAYED_GAMES_LIST: PlayedGameItem[] = [
- {appId:"ps5-gtavi",hoursPlayed:80,name:"그랜드 테프트 오토 VI",nameEn:"Grand Theft Auto VI · GTA VI · GTA 6 · GTA6 · 그타6",genre:"오픈월드 액션",tag:"PLAYSTATION",platform:"ps5",audioFocus:"",steamUrl:"https://www.rockstargames.com/VI"},
+ {appId:"ps5-gtavi", headerImg: "https://www.rockstargames.com/VI/_next/static/media/meta.0t8ty~nlmxq2s.jpg?F4FJbw2R5zU8m64tFK9Tz", hoursPlayed:80,name:"그랜드 테프트 오토 VI",nameEn:"Grand Theft Auto VI · GTA VI · GTA 6 · GTA6 · 그타6",genre:"오픈월드 액션",tag:"PLAYSTATION",platform:"ps5",audioFocus:"",steamUrl:"https://www.rockstargames.com/VI"},
  {
-    appId: "pc-silver-palace", name: "실버 팰리스", nameEn: "Silver Palace",
-    platform: "other", genre: "액션 RPG", audioFocus: "", tag: "PC", steamUrl: ""
+    appId: "pc-silver-palace", headerImg: "https://s.elementagames.com/uploads/file/20261212/6fae7887ce80e3f953580af4b50520c5.jpg",  name: "실버 팰리스", nameEn: "Silver Palace",
+    platform: "other", genre: "액션 RPG", audioFocus: "", tag: "PC", steamUrl: "https://silverpalace.elementagames.com/en-us/"
   },
   {
-    appId: "pc-azur-promilia", name: "아주르 프로밀리아", nameEn: "Azur Promilia",
-    platform: "other", genre: "오픈월드 RPG", audioFocus: "", tag: "PC", steamUrl: ""
+    appId: "pc-azur-promilia", headerImg: "https://azurpromilia-web.dn.nexoncdn.co.kr/events/2026/0710_milestone/meta.png",  name: "아주르 프로밀리아", nameEn: "Azur Promilia",
+    platform: "other", genre: "오픈월드 RPG", audioFocus: "", tag: "PC", steamUrl: "https://azurpromilia.nexon.com/main"
   },
-  {appId:"4004820",name:"프리스타일 풋볼 2",nameEn:"FreeStyle Football 2",genre:"스포츠",tag:"STEAM",platform:"steam",audioFocus:"",steamUrl:"https://store.steampowered.com/app/4004820/"},
+  {appId:"4004820", headerImg: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4004820/b45fe2615b2129a7da7a92b68a0252d86d0fd39b/capsule_616x353.jpg?t=1797905992", name:"프리스타일 풋볼 2",nameEn:"FreeStyle Football 2",genre:"스포츠",tag:"STEAM",platform:"steam",audioFocus:"",steamUrl:"https://store.steampowered.com/app/4004820/"},
 
   {
     appId: "578080",
