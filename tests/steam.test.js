@@ -84,6 +84,8 @@ test('owned hours require complete response. No credential in output', async (t)
 test('production uses scheduled data and respects privacy', async (t) => {
   let hidden = false;
   t.mock.method(globalThis, 'fetch', async (url) => {
+    if (url === 'https://sound-portfolio-murex.vercel.app/api/steam-total')
+      return Response.json({ libraryHours: 123.4 });
     assert.ok(url.includes('steam-feed/steam.json'));
     return Response.json(
       hidden
@@ -104,6 +106,7 @@ test('production uses scheduled data and respects privacy', async (t) => {
   const query = () => handler({ method: 'GET' }, res);
   assert.equal((await query()).updatedAt, '2027-01-01T17:05:28.000Z');
   assert.equal(res.code, 200);
+  assert.equal((await query()).libraryHours, 123.4);
   hidden = true;
   assert.equal((await query()).error, 'private');
   assert.equal(res.code, 403);

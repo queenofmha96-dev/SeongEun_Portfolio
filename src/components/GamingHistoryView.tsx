@@ -75,7 +75,8 @@ export function GamingHistoryView() {
   }[status];
   return (
     <div className="library">
-      <div className="sync">
+      {status!=='private' && data.libraryHours!=null && <div className="steam-total"><span>Steam 전체 누적 플레이 시간</span><strong>{fmt.format(data.libraryHours)}<small> 시간</small></strong><p>Steam에서 확인한 보유 게임의 누적 시간 합계 · 무료 플레이 게임 포함</p></div>}
+ <div className="sync">
         <div role="status">
           <strong data-state={status}>{state}</strong>
           {status !== 'private' && (
@@ -85,7 +86,7 @@ export function GamingHistoryView() {
                 dateStyle: 'medium',
                 timeStyle: 'short',
               })}
-              {data.libraryHours != null && ' · Steam 전체 ' + fmt.format(data.libraryHours) + '시간'}
+              
             </small>
           )}
         </div>
