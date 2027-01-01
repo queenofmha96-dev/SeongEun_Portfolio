@@ -1,0 +1,49 @@
+name: Steam activity
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/steam.yml'
+      - 'lib/steam.js'
+      - 'scripts/steam-feed.mjs'
+permissions:
+  contents: write
+concurrency:
+  group: steam-activity
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            lib
+            scripts
+          persist-credentials: false
+      - name: Collect public game activity once
+        run: node scripts/steam-feed.mjs
+      - name: Update the independent data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh auth setup-git
+          mkdir -p "$RUNNER_TEMP/feed"
+          mv steam.json "$RUNNER_TEMP/feed/"
+          cd "$RUNNER_TEMP/feed"
+          git init -q -b steam-feed
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          if git ls-remote --exit-code origin refs/heads/steam-feed; then
+            git fetch --depth 1 origin steam-feed
+            git reset --soft FETCH_HEAD
+          fi
+          printf '%s\n' '{"git":{"deploymentEnabled":false}}' > vercel.json
+          git add steam.json vercel.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Refresh public Steam activity"
+          git push origin HEAD:steam-feed
