@@ -13,7 +13,7 @@ export const SfxLabView: React.FC<SfxLabViewProps> = ({ presets }) => {
   const [activePreset, setActivePreset] = useState<string | null>(null);
 
   const triggerSfx = (preset: SfxPreset) => {
-    setActivePreset(preset.id);
+    document.querySelector('audio')?.pause();window.dispatchEvent(new Event('stop-mixer'));if(soundEngine.getIsMuted()) soundEngine.setMuted(false); setActivePreset(preset.id);
     soundEngine.playClick();
 
     switch (preset.type) {
@@ -70,12 +70,12 @@ export const SfxLabView: React.FC<SfxLabViewProps> = ({ presets }) => {
               INTERACTIVE GAME SFX LAB
             </h2>
             <p className="text-slate-300 text-sm font-sans mt-1">
-              버튼을 눌러 실시간 파라미터 조절이 적용된 게임 이펙트 사운드를 즉시 청음해보세요.
+              프리셋을 누르면 UI 효과음이 켜집니다. 피치와 감쇠 시간을 조절해 들어보세요.
             </p>
           </div>
 
           <div className="flex items-center gap-2 text-xs text-emerald-400 font-bold bg-black/60 p-3 rounded-xl border border-emerald-500/30">
-            <Cpu className="w-5 h-5 animate-spin" />
+            <Cpu className="w-5 h-5 " />
             <span>SYNTH ENGINE READY</span>
           </div>
         </div>
@@ -102,7 +102,7 @@ export const SfxLabView: React.FC<SfxLabViewProps> = ({ presets }) => {
           </div>
           <input
             type="range"
-            min="0.5"
+            min="0.5" aria-label="피치"
             max="2.0"
             step="0.05"
             value={pitch}
@@ -130,7 +130,7 @@ export const SfxLabView: React.FC<SfxLabViewProps> = ({ presets }) => {
           </div>
           <input
             type="range"
-            min="0.05"
+            min="0.05" aria-label="감쇠 시간"
             max="1.2"
             step="0.05"
             value={decay}

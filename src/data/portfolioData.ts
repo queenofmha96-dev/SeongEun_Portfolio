@@ -124,7 +124,7 @@ export const INITIAL_PROJECTS: SoundProject[] = [
   {
     id: "proj-youtube-1",
     title: "[Sound Design] 붕괴: 스타레일 - 비소 트레일러 사운드 리디자인",
-    showcaseLabel: "Official Sound Design Showcase #1",
+    showcaseLabel: "Personal Sound Redesign #1",
     subtitle: "비소 시네마틱 SFX 리디자인",
     category: "subculture",
     videoUrl: "https://www.youtube.com/embed/uPEYirPn22U",
@@ -152,7 +152,7 @@ export const INITIAL_PROJECTS: SoundProject[] = [
   {
     id: "proj-youtube-2",
     title: "[Sound Design] 젠레스 존 제로 - 미야비 & 의현 전투씬 사운드 리디자인",
-    showcaseLabel: "Official Sound Design Showcase #2",
+    showcaseLabel: "Personal Sound Redesign #2",
     subtitle: "미야비·의현 인게임 액션 SFX 리디자인",
     category: "subculture",
     videoUrl: "https://www.youtube.com/embed/Zvj8r6n-DDM",
@@ -178,7 +178,7 @@ export const INITIAL_PROJECTS: SoundProject[] = [
   {
     id: "proj-youtube-3",
     title: "[Sound Design] 젠레스 존 제로 - 미야비 트레일러 사운드 리디자인",
-    showcaseLabel: "Official Sound Design Showcase #3",
+    showcaseLabel: "Personal Sound Redesign #3",
     subtitle: "호시미 미야비 시네마틱 사운드 리디자인",
     category: "subculture",
     videoUrl: "https://www.youtube.com/embed/HAL_B3SpPsM",
@@ -204,7 +204,7 @@ export const INITIAL_PROJECTS: SoundProject[] = [
   {
     id: "proj-youtube-4",
     title: "[Sound Design] 고스트 오브 쓰시마 - 일대일 결투씬 사운드 리디자인",
-    showcaseLabel: "Official Sound Design Showcase #4",
+    showcaseLabel: "Personal Sound Redesign #4",
     subtitle: "검술 액션 SFX 리디자인",
     category: "action",
     videoUrl: "https://www.youtube.com/embed/YPSPi7DNk4k",
@@ -228,7 +228,7 @@ export const INITIAL_PROJECTS: SoundProject[] = [
   {
     id: "proj-youtube-5",
     title: "[Sound Design] 프로젝트 스펙트럼 - 게임 트레일러 사운드 리디자인",
-    showcaseLabel: "Official Sound Design Showcase #5",
+    showcaseLabel: "Personal Sound Redesign #5",
     subtitle: "생존 액션 & 크리처 SFX 리디자인",
     category: "sci-fi",
     videoUrl: "https://www.youtube.com/embed/-Qk1Hn6YuNQ",
@@ -253,7 +253,7 @@ export const INITIAL_PROJECTS: SoundProject[] = [
   {
     id: "proj-youtube-6",
     title: "[Sound Design] 빈딕투스: 디파잉 페이트 - 트레일러 사운드 리디자인",
-    showcaseLabel: "Official Sound Design Showcase #6",
+    showcaseLabel: "Personal Sound Redesign #6",
     subtitle: "대형 검술 & 몬스터 타격음 리디자인",
     category: "fantasy",
     videoUrl: "https://www.youtube.com/embed/dICQycXCkco",
@@ -278,7 +278,7 @@ export const INITIAL_PROJECTS: SoundProject[] = [
   {
     id: "proj-youtube-7",
     title: "[Sound Design] 프래그마타 - 메카닉 전투씬 사운드 리디자인",
-    showcaseLabel: "Official Sound Design Showcase #7",
+    showcaseLabel: "Personal Sound Redesign #7",
     subtitle: "SF 보스전 3D 오디오 리디자인",
     category: "sci-fi",
     videoUrl: "https://www.youtube.com/embed/Hxm194LwU2Q",
@@ -302,7 +302,7 @@ export const INITIAL_PROJECTS: SoundProject[] = [
   {
     id: "proj-youtube-8",
     title: "[Sound Design] 킬튜브 - 공식 트레일러 사운드 리디자인",
-    showcaseLabel: "Official Sound Design Showcase #8",
+    showcaseLabel: "Personal Sound Redesign #8",
     subtitle: "스타일리시 액션 SFX 리디자인",
     category: "action",
     videoUrl: "https://www.youtube.com/embed/kPJ4oYJ29YU",

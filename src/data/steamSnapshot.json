@@ -1,0 +1,43 @@
+{
+  "success": true,
+  "updatedAt": "2027-01-01T16:55:15.873Z",
+  "libraryHours": null,
+  "games": [
+    {
+      "appId": "3513350",
+      "name": "Wuthering Waves",
+      "hours2wk": 29.3,
+      "hoursTotal": 559
+    },
+    {
+      "appId": "4162040",
+      "name": "Zenless Zone Zero",
+      "hours2wk": 4.9,
+      "hoursTotal": 11
+    },
+    {
+      "appId": "2073620",
+      "name": "Arena Breakout: Infinite",
+      "hours2wk": 0.6,
+      "hoursTotal": 0.6
+    },
+    {
+      "appId": "4004820",
+      "name": "FreeStyle Football 2",
+      "hours2wk": 0.6,
+      "hoursTotal": 25
+    },
+    {
+      "appId": "391540",
+      "name": "Undertale",
+      "hours2wk": 0.5,
+      "hoursTotal": 0.5
+    },
+    {
+      "appId": "1818450",
+      "name": "STALZONE",
+      "hours2wk": 0.4,
+      "hoursTotal": 0.4
+    }
+  ]
+}

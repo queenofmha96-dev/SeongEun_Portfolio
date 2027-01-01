@@ -26,6 +26,7 @@ function SectionHeading({ number, label, title }: { number: string; label: strin
 }
 
 export function OmgPortfolio() {
+  useEffect(()=>{window.scrollTo(0,0);document.getElementById('omg-title')?.focus({preventScroll:true})},[]);
   const previewDialog = useRef<HTMLDialogElement>(null);
   const [preview, setPreview] = useState<{ src: string; title: string } | null>(null);
   useEffect(() => {
@@ -131,7 +132,7 @@ export function OmgPortfolio() {
                       <video
                         controls
                         playsInline
-                        preload="metadata"
+                        preload="none"
                         aria-label={video.title}
                         data-omg-video
                         className="aspect-video w-full rounded-xl border border-slate-800 bg-black object-contain"

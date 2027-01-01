@@ -4,12 +4,23 @@ class SoundEngine {
   private ctx: AudioContext | null = null;
   private isMuted: boolean = (() => {
     try {
-      return localStorage.getItem('seongeun_sound_muted') === 'true';
+      return localStorage.getItem('seongeun_sound_muted') !== 'false';
     } catch {
-      return false;
+      return true;
     }
   })();
-  private volume: number = 0.25;
+  private volume = (() => {
+    try {
+      const v = Number(localStorage.getItem('sfx-level') ?? 0.25);
+      return v >= 0 && v <= 1 ? v : 0.25;
+    } catch {
+      return 0.25;
+    }
+  })();
+  public getVolume() {
+    return this.volume;
+  }
+  public videoOpen = false;
   private ambientOsc1: OscillatorNode | null = null;
   private ambientOsc2: OscillatorNode | null = null;
   private ambientGain: GainNode | null = null;
@@ -24,7 +35,7 @@ class SoundEngine {
   }
 
   private notifyListeners() {
-    this.listeners.forEach(cb => {
+    this.listeners.forEach((cb) => {
       try {
         cb(this.isMuted);
       } catch {
@@ -35,7 +46,9 @@ class SoundEngine {
 
   private initContext() {
     if (!this.ctx) {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       this.ctx = new AudioCtx();
     }
     if (this.ctx.state === 'suspended') {
@@ -72,6 +85,9 @@ class SoundEngine {
 
   public setVolume(vol: number) {
     this.volume = Math.max(0, Math.min(1, vol));
+    try {
+      localStorage.setItem('sfx-level', String(this.volume));
+    } catch {}
     if (this.ambientGain && this.ctx) {
       this.ambientGain.gain.setTargetAtTime(this.volume * 0.05, this.ctx.currentTime, 0.1);
     }
@@ -81,7 +97,7 @@ class SoundEngine {
 
   // Hover SFX: Subtle high-tech beep/chirp
   public playHover() {
-    if (this.isMuted || this.volume <= 0) return;
+    if (this.videoOpen || this.isMuted || this.volume <= 0) return;
     try {
       this.initContext();
       if (!this.ctx) return;
@@ -108,7 +124,7 @@ class SoundEngine {
 
   // Click SFX: Crisp futuristic UI click
   public playClick() {
-    if (this.isMuted || this.volume <= 0) return;
+    if (this.videoOpen || this.isMuted || this.volume <= 0) return;
     try {
       this.initContext();
       if (!this.ctx) return;
@@ -135,7 +151,7 @@ class SoundEngine {
 
   // Start Game SFX: Epic AAA Game Boot sound (cyber sweep + chord boom)
   public playStartGame() {
-    if (this.isMuted || this.volume <= 0) return;
+    if (this.videoOpen || this.isMuted || this.volume <= 0) return;
     try {
       this.initContext();
       if (!this.ctx) return;
@@ -185,7 +201,7 @@ class SoundEngine {
 
   // Tab Switch SFX: Cyberpunk blip
   public playTabSwitch() {
-    if (this.isMuted || this.volume <= 0) return;
+    if (this.videoOpen || this.isMuted || this.volume <= 0) return;
     try {
       this.initContext();
       if (!this.ctx) return;

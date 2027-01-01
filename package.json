@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
-    "start": "node dist/server.cjs",
-    "preview": "vite preview",
+    "build": "vite build && esbuild server.ts --bundle --platform=node --format=esm --packages=external --sourcemap --outfile=build/server.mjs",
+    "start": "node build/server.mjs",
+    "preview": "node build/server.mjs",
     "clean": "rm -rf dist server.js",
+    "test": "node --test tests/*.test.js",
     "lint": "tsc --noEmit"
   },
   "dependencies": {

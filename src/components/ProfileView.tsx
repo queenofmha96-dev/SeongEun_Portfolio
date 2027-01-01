@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { SoundDirectorProfile } from '../types';
 import { soundEngine } from '../utils/soundEngine';
-import profilePhoto from '../assets/profile.png';
+import profilePhoto from '../assets/portrait.webp';
 
 interface ProfileViewProps {
   profile: SoundDirectorProfile;
@@ -26,7 +26,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ profile }) => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      // fallback
+      window.prompt('포트폴리오 주소 복사',window.location.href)
     }
   };
 
@@ -37,10 +37,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ profile }) => {
       <div className="space-y-6 print:space-y-3">
 
         {/* Top: Profile Identity & Actions */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 bg-[#0c0e18]/60 p-4 sm:p-5 print:p-0 rounded-2xl border border-slate-800/80 print:border-none print:bg-transparent">
+        <div className="flex flex-col 2xl:flex-row 2xl:items-center justify-between gap-5 sm:gap-6 bg-[#0c0e18]/60 p-4 sm:p-5 print:p-0 rounded-2xl border border-slate-800/80 print:border-none print:bg-transparent">
           
           {/* Main Info Block: Left (Photo + Name) + Vertical Line + Right (Contact Info) */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6 min-w-0 flex-1">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-5 sm:gap-6 min-w-0 flex-1">
             
             {/* Left: Resume Photo + Name */}
             <div className="flex items-center gap-4 sm:gap-5 min-w-0 shrink-0">
@@ -50,7 +50,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ profile }) => {
                 className="relative w-20 h-[106px] sm:w-24 sm:h-[128px] md:w-28 md:h-[148px] print:w-16 print:h-[86px] rounded-xl sm:rounded-2xl border border-slate-700/80 print:border print:border-slate-300 bg-[#090b14] flex-shrink-0 overflow-hidden shadow-xl print:shadow-none"
               >
                 <img 
-                  src={profilePhoto} 
+                  src={profilePhoto} width={420} height={484} loading="lazy"
                   onError={(e) => {
                     const target = e.currentTarget;
                     if (target.src !== window.location.origin + '/안경.jpg') {
@@ -68,15 +68,15 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ profile }) => {
                 <span className="text-[10px] sm:text-xs font-mono font-bold tracking-wider text-cyan-400 print:text-slate-600 uppercase">
                   GAME SOUND DESIGNER
                 </span>
-                <h1 className="text-xl sm:text-2xl md:text-3xl print:text-2xl font-extrabold text-white print:text-slate-950 tracking-tight break-keep">
+                <h2 className="text-xl sm:text-2xl md:text-3xl print:text-2xl font-extrabold text-white print:text-slate-950 tracking-tight break-keep">
                   {profile.name}
-                </h1>
+                </h2>
               </div>
             </div>
 
             {/* Vertical Divider (Desktop & Tablet) / Horizontal Divider (Mobile) */}
-            <div className="hidden sm:block w-[1px] self-stretch bg-gradient-to-b from-transparent via-slate-700/80 to-transparent shrink-0 print:bg-slate-300" />
-            <div className="block sm:hidden h-[1px] w-full bg-slate-800/80 print:bg-slate-300" />
+            <div className="hidden lg:block w-[1px] self-stretch bg-gradient-to-b from-transparent via-slate-700/80 to-transparent shrink-0 print:bg-slate-300" />
+            <div className="block lg:hidden h-[1px] w-full bg-slate-800/80 print:bg-slate-300" />
 
             {/* Right: Contact & Language Info */}
             <div className="flex flex-col justify-center space-y-2 text-xs sm:text-sm font-medium print:text-[11px] print:space-y-1">
@@ -102,7 +102,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ profile }) => {
                   title="이메일 보내기"
                 >
                   <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400 print:text-slate-700 shrink-0" />
-                  <span className="whitespace-nowrap font-bold">{profile.email}</span>
+                  <span className="break-all font-bold">{profile.email}</span>
                 </a>
               </div>
 

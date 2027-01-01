@@ -17,6 +17,9 @@ export interface PlayedGameItem {
 }
 
 export const PLAYED_GAMES_LIST: PlayedGameItem[] = [
+ {appId:"ps5-gtavi",name:"그랜드 테프트 오토 VI",nameEn:"Grand Theft Auto VI · GTA VI · GTA 6 · GTA6 · 그타6",genre:"오픈월드 액션",tag:"PLAYSTATION",platform:"ps5",audioFocus:"",steamUrl:"https://www.rockstargames.com/VI"},
+ {appId:"4004820",name:"프리스타일 풋볼 2",nameEn:"FreeStyle Football 2",genre:"스포츠",tag:"STEAM",platform:"steam",audioFocus:"",steamUrl:"https://store.steampowered.com/app/4004820/"},
+
   {
     appId: "578080",
     name: "배틀그라운드",
