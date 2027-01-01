@@ -784,3 +784,58 @@ input[type='range'] {
     font-size: 16pt;
   }
 }
+.steam-total {
+  background: linear-gradient(115deg, #102339, #0b1220);
+  border-radius: 16px;
+  padding: 22px 26px;
+}
+.steam-total strong {
+  display: block;
+  font-size: clamp(30px, 5vw, 52px);
+  line-height: 1.42;
+  color: #ffcf82;
+  font-variant-numeric: tabular-nums;
+}
+.steam-total small {
+  font-size: 18px;
+}
+.steam-total p {
+  font-size: 14px;
+  color: #afbed1;
+}
+.gear-project {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 36px;
+  padding: clamp(22px, 3vw, 48px);
+  border-bottom: 1px solid var(--rule);
+}
+.gear-project small {
+  color: #73ecc5;
+  font-size: 14px;
+}
+.gear-project h3 {
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  margin-top: 8px;
+}
+.gear-project h3 span {
+  display: block;
+  font: 16px monospace;
+  color: var(--soft);
+  letter-spacing: 0.05em;
+  margin-top: 8px;
+}
+.gear-project p {
+  color: var(--soft);
+  margin-top: 6px;
+}
+@media (max-width: 760px) {
+  .gear-project {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

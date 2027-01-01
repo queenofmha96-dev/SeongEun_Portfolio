@@ -119,7 +119,10 @@ export default function App() {
     if (meta)
       meta.setAttribute(
         'content',
-        selected?.description || (omg ? profile.experience[0].description : profile.tagline),
+        selected?.description ||
+          (omg
+            ? profile.experience.find((item) => item.portfolioHref === '#/projects/omg')!.description
+            : profile.tagline),
       );
     if (omg || selected) {
       window.dispatchEvent(new Event('stop-mixer'));
@@ -227,10 +230,25 @@ export default function App() {
                 width="640"
                 height="360"
                 loading="lazy"
-                src="/omg/omg_roop.png"
-                alt="OMG 루프 메타사운드 그래프"
+                src="/omg/gravitygun.jpg"
+                alt="OMG 게임에서 중력총으로 중력장을 생성한 장면"
               />
             </a>
+            <article className="gear-project" id="gear-survivor">
+              <div>
+                <small>개발 진행 중　/　2인 팀</small>
+                <h3>
+                  기어 서바이벌 <span>Gear Survivor</span>
+                </h3>
+              </div>
+              <div>
+                <strong>2인 팀 개발 주도</strong>
+                <p>
+                  게임 개발을 주도하고 있습니다. 직접 만든 게임의 플레이 장면을 활용해 사운드 디자인
+                  작업을 포트폴리오에 담을 예정입니다.
+                </p>
+              </div>
+            </article>
             <Extra label="SFX Lab · 효과음 직접 조절하기">
               <Lab presets={INITIAL_SFX_PRESETS} />
               <Mixer />

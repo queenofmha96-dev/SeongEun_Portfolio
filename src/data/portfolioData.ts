@@ -40,6 +40,13 @@ export const INITIAL_PROFILE: SoundDirectorProfile = {
   ],
   experience: [
     {
+      period: "현재",
+      role: "2인 팀 개발 주도 (진행 중)",
+      company: "기어 서바이벌 (Gear Survivor)",
+      projects: ["2인 공동 개발", "사운드 포트폴리오 제작 예정"],
+      description: "두 명이 함께 만드는 기어 서바이벌의 개발을 주도하고 있습니다. 직접 개발한 게임의 플레이 장면을 활용해 사운드 디자인 과정을 포트폴리오로 선보일 예정입니다."
+    },
+    {
       period: "2026 - Present",
       role: "사운드 제작 및 엔진 적용 (진행 중)",
       company: "게임 'OMG' 협업 프로젝트",

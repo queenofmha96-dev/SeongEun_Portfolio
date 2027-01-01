@@ -75,8 +75,17 @@ export function GamingHistoryView() {
   }[status];
   return (
     <div className="library">
-      {status!=='private' && data.libraryHours!=null && <div className="steam-total"><span>Steam 전체 누적 플레이 시간</span><strong>{fmt.format(data.libraryHours)}<small> 시간</small></strong><p>Steam에서 확인한 보유 게임의 누적 시간 합계 · 무료 플레이 게임 포함</p></div>}
- <div className="sync">
+      {status !== 'private' && data.libraryHours != null && (
+        <div className="steam-total">
+          <span>Steam 전체 누적 플레이 시간</span>
+          <strong>
+            {fmt.format(data.libraryHours)}
+            <small> 시간</small>
+          </strong>
+          <p>Steam에서 확인한 보유 게임의 누적 시간 합계 · 무료 플레이 게임 포함</p>
+        </div>
+      )}
+      <div className="sync">
         <div role="status">
           <strong data-state={status}>{state}</strong>
           {status !== 'private' && (
@@ -86,11 +95,14 @@ export function GamingHistoryView() {
                 dateStyle: 'medium',
                 timeStyle: 'short',
               })}
-              
             </small>
           )}
         </div>
-        <a href="https://steamcommunity.com/profiles/76561198177113007/" target="_blank" rel="noreferrer">
+        <a
+          href="https://steamcommunity.com/profiles/76561198177113007/"
+          target="_blank"
+          rel="noreferrer"
+        >
           Steam 프로필 ↗
         </a>
         <button
@@ -212,7 +224,9 @@ export function GamingHistoryView() {
                     <p>{g.audioFocus}</p>
                   ) : (
                     <div className="playtime">
-                      {tab === 0 && r?.hours2wk != null && <b>최근 2주 {fmt.format(r.hours2wk)}시간　</b>}
+                      {tab === 0 && r?.hours2wk != null && (
+                        <b>최근 2주 {fmt.format(r.hours2wk)}시간　</b>
+                      )}
                       {g.hoursPlayed != null
                         ? '누적 ' + fmt.format(g.hoursPlayed) + '시간'
                         : '플레이 기록'}
